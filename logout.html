@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Logout - Hydrogem Capitals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1e1e2f;
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #2b2c3f;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #00cec9;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .login-btn, .stay-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px;
+            background-color: #00cec9;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover,
+        .stay-btn:hover {
+            background-color: #00b5b2;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+        }
+    </style>
+
+    <script>
+        let redirectTimeout = setTimeout(function () {
+            window.location.href = "../index.html";
+        }, 3000);
+
+        function cancelRedirect() {
+            clearTimeout(redirectTimeout);
+            alert("Redirect canceled. You can login again manually if you wish.");
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>You have logged out</h2>
+        <p>You will be redirected to the login page in a few seconds.</p>
+        <a href="../index.html" class="login-btn">Login Again</a>
+        <button onclick="cancelRedirect()" class="stay-btn">Stay on this Page</button>
+    </div>
+</body>
+</html>

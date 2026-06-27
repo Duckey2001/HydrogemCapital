@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error | Hydrogem Capitals</title>
+    <link rel="stylesheet" href="css/theme-tokens.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--hc-bg-dark, #0a0e1f);
+            color: var(--hc-text-primary, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-container {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+        }
+
+        .error-icon {
+            font-size: 80px;
+            color: #f44336;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .error-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--hc-text-primary, #ffffff);
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: var(--hc-text-muted, #a4a7ae);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .error-details {
+            background: var(--hc-card-bg, #1a1f3a);
+            border: 1px solid var(--hc-border, #404b65);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .error-details h4 {
+            font-size: 14px;
+            color: var(--hc-accent-gold, #face34);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .error-details p {
+            font-size: 14px;
+            color: var(--hc-text-muted, #a4a7ae);
+            margin-bottom: 5px;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--hc-accent-gold, #face34);
+            color: var(--hc-bg-dark, #0a0e1f);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--hc-accent-gold-dark, #d4a820);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(250, 206, 52, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--hc-accent-gold, #face34);
+            border: 2px solid var(--hc-accent-gold, #face34);
+        }
+
+        .btn-secondary:hover {
+            background: var(--hc-accent-gold, #face34);
+            color: var(--hc-bg-dark, #0a0e1f);
+        }
+
+        .helpful-links {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--hc-border, #404b65);
+        }
+
+        .helpful-links h4 {
+            font-size: 14px;
+            color: var(--hc-text-muted, #a4a7ae);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .helpful-links ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .helpful-links a {
+            color: var(--hc-accent-cyan, #6dcff6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .helpful-links a:hover {
+            color: var(--hc-accent-gold, #face34);
+        }
+
+        @media (max-width: 768px) {
+            .error-title {
+                font-size: 24px;
+            }
+
+            .error-actions {
+                flex-direction: column;
+            }
+
+            .helpful-links ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <h1 class="error-title">Something Went Wrong</h1>
+        <p class="error-message">
+            An unexpected error occurred. Please try again later or contact support if the problem persists.
+        </p>
+        <div class="error-details">
+            <h4>Error Details</h4>
+            <p><strong>Error Code:</strong> <span id="errorCode">500</span></p>
+            <p><strong>Timestamp:</strong> <span id="errorTime"></span></p>
+            <p><strong>Message:</strong> <span id="errorMessage">Internal Server Error</span></p>
+        </div>
+        <div class="error-actions">
+            <a href="javascript:location.reload()" class="btn btn-primary">
+                <i class="fas fa-redo"></i>
+                Try Again
+            </a>
+            <a href="index.html" class="btn btn-secondary">
+                <i class="fas fa-home"></i>
+                Go to Homepage
+            </a>
+        </div>
+        <div class="helpful-links">
+            <h4>Helpful Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Support</a></li>
+                <li><a href="helpCenter.html">Help Center</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Set current time
+        document.getElementById('errorTime').textContent = new Date().toLocaleString();
+        
+        // Get error details from URL parameters if available
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorCode = urlParams.get('code') || '500';
+        const errorMessage = urlParams.get('message') || 'Internal Server Error';
+        
+        document.getElementById('errorCode').textContent = errorCode;
+        document.getElementById('errorMessage').textContent = decodeURIComponent(errorMessage);
+    </script>
+</body>
+</html>

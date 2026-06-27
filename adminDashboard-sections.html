@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Hydrogem Capitals</title>
+  
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Admin Theme CSS -->
+  <link rel="stylesheet" href="css/admin-theme.css">
+  
+  <style>
+    .data-table-container {
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .table-controls {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 15px;
+      background: var(--admin-bg-dark);
+      border: 1px solid var(--admin-border);
+      border-radius: 5px;
+      color: var(--admin-text-primary);
+    }
+
+    .filter-box select {
+      padding: 10px 15px;
+      background: var(--admin-bg-dark);
+      border: 1px solid var(--admin-border);
+      border-radius: 5px;
+      color: var(--admin-text-primary);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pagination button {
+      padding: 8px 12px;
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: 5px;
+      color: var(--admin-text-primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .pagination button:hover {
+      background: var(--admin-gold);
+      color: var(--admin-bg-dark);
+    }
+
+    .pagination button.active {
+      background: var(--admin-gold);
+      color: var(--admin-bg-dark);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: 10px;
+      padding: 30px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h3 {
+      color: var(--admin-text-primary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--admin-text-muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--admin-gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-wrapper">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <i class="fas fa-chart-line" style="color: var(--admin-gold); font-size: 24px;"></i>
+        <h2>Hydrogem Admin</h2>
+      </div>
+      
+      <div class="admin-user-panel">
+        <div class="admin-user-panel-info">
+          <div class="admin-user-panel-avatar">HA</div>
+          <div class="admin-user-panel-details">
+            <h4>Hydrogem Admin</h4>
+            <p>(admin)</p>
+          </div>
+        </div>
+        <div class="admin-user-panel-actions">
+          <a href="adminDashboard.html">Dashboard</a>
+          <button onclick="logout()">Log Out</button>
+        </div>
+      </div>
+      
+      <nav class="admin-sidebar-nav">
+        <ul>
+          <li>
+            <a href="adminDashboard.html">
+              <i class="fas fa-tachometer-alt"></i>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=clients" class="active">
+              <i class="fas fa-users"></i>
+              Clients
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=cases">
+              <i class="fas fa-folder-open"></i>
+              Client Cases
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=documents">
+              <i class="fas fa-file-alt"></i>
+              Documents
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=licenses">
+              <i class="fas fa-id-card"></i>
+              Licenses
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="admin-sidebar-footer">
+        <p style="font-size: 12px; color: var(--admin-text-muted);">Version 1.0</p>
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-header-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="admin-header-title">
+            <h1 id="sectionTitle">Clients Management</h1>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <div class="admin-header-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+        </div>
+      </header>
+      
+      <!-- Content Area -->
+      <div class="admin-content">
+        <div class="data-table-container">
+          <div class="table-controls">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Search...">
+            </div>
+            <div class="filter-box">
+              <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+            <button class="admin-btn admin-btn-primary" onclick="openModal()">
+              <i class="fas fa-plus"></i> Add New
+            </button>
+            <button class="admin-btn admin-btn-secondary" onclick="exportData()">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+          
+          <table class="admin-table" id="dataTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Data will be loaded here -->
+            </tbody>
+          </table>
+          
+          <div class="pagination" id="pagination">
+            <!-- Pagination will be rendered here -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer -->
+      <footer class="admin-footer">
+        <div>
+          <strong>Copyright © <script>document.write(new Date().getFullYear());</script></strong>
+          <a href="#">Hydrogem Capitals</a>. All rights reserved.
+        </div>
+      </footer>
+    </main>
+  </div>
+  
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Client</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="modalForm">
+          <div class="admin-form-group">
+            <label>Name</label>
+            <input type="text" class="admin-form-control" name="name" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Email</label>
+            <input type="email" class="admin-form-control" name="email" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Phone</label>
+            <input type="text" class="admin-form-control" name="phone">
+          </div>
+          <div class="admin-form-group">
+            <label>Status</label>
+            <select class="admin-form-control" name="status">
+              <option value="pending">Pending</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label>Notes</label>
+            <textarea class="admin-form-control" name="notes" rows="3"></textarea>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="admin-btn admin-btn-primary">Save</button>
+            <button type="button" class="admin-btn admin-btn-secondary" onclick="closeModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scripts -->
+  <script src="js/toast-notifications.js"></script>
+  <script src="js/loading-spinner.js"></script>
+  <script src="js/form-validation.js"></script>
+  
+  <script>
+    let currentSection = 'clients';
+    let currentPage = 1;
+    let currentData = [];
+    
+    // Get section from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    currentSection = urlParams.get('section') || 'clients';
+    
+    // Section configurations
+    const sectionConfig = {
+      clients: {
+        title: 'Clients Management',
+        apiEndpoint: '/api/admin/clients',
+        fields: ['name', 'email', 'phone', 'status', 'createdAt'],
+        tableHeaders: ['Name', 'Email', 'Phone', 'Status', 'Created']
+      },
+      cases: {
+        title: 'Cases Management',
+        apiEndpoint: '/api/admin/cases',
+        fields: ['caseNumber', 'title', 'type', 'status', 'createdAt'],
+        tableHeaders: ['Case #', 'Title', 'Type', 'Status', 'Created']
+      },
+      documents: {
+        title: 'Documents Management',
+        apiEndpoint: '/api/admin/documents',
+        fields: ['documentNumber', 'title', 'type', 'status', 'createdAt'],
+        tableHeaders: ['Doc #', 'Title', 'Type', 'Status', 'Created']
+      },
+      licenses: {
+        title: 'Licenses Management',
+        apiEndpoint: '/api/admin/licenses',
+        fields: ['licenseNumber', 'type', 'status', 'expiryDate', 'createdAt'],
+        tableHeaders: ['License #', 'Type', 'Status', 'Expiry', 'Created']
+      }
+    };
+    
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      updateSectionUI();
+      loadData();
+      setupEventListeners();
+    });
+    
+    function updateSectionUI() {
+      const config = sectionConfig[currentSection];
+      document.getElementById('sectionTitle').textContent = config.title;
+      
+      // Update active sidebar link
+      const navLinks = document.querySelectorAll('.admin-sidebar-nav a');
+      navLinks.forEach(link => link.classList.remove('active'));
+      const activeLink = document.querySelector(`.admin-sidebar-nav a[href*="${currentSection}"]`);
+      if (activeLink) activeLink.classList.add('active');
+      
+      // Update table headers
+      const thead = document.querySelector('#dataTable thead tr');
+      thead.innerHTML = `
+        <th>ID</th>
+        ${config.tableHeaders.map(header => `<th>${header}</th>`).join('')}
+        <th>Actions</th>
+      `;
+    }
+    
+    async function loadData() {
+      try {
+        loading.show('Loading data...');
+        const config = sectionConfig[currentSection];
+        const search = document.getElementById('searchInput').value;
+        const status = document.getElementById('statusFilter').value;
+        
+        const response = await fetch(`${config.apiEndpoint}?page=${currentPage}&search=${search}&status=${status}`);
+        if (!response.ok) throw new Error('Failed to load data');
+        
+        const data = await response.json();
+        currentData = data[currentSection] || data.clients || data.cases || data.documents || data.licenses || [];
+        renderTable(currentData);
+        renderPagination(data.total, data.page, data.limit);
+        toast.success('Data loaded successfully');
+      } catch (error) {
+        console.error('Load error:', error);
+        toast.error('Failed to load data');
+      } finally {
+        loading.hide();
+      }
+    }
+    
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      const config = sectionConfig[currentSection];
+      
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 20px;">No data found</td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = data.map(item => `
+        <tr>
+          <td>${item._id ? item._id.substring(0, 8) : '-'}</td>
+          ${config.fields.map(field => {
+            let value = item[field];
+            if (field === 'createdAt' && value) {
+              value = new Date(value).toLocaleDateString();
+            }
+            if (field === 'status') {
+              const statusColors = {
+                active: 'success',
+                inactive: 'danger',
+                pending: 'warning',
+                open: 'info',
+                in_progress: 'info',
+                completed: 'success'
+              };
+              return `<td><span class="admin-badge ${statusColors[value] || 'info'}">${value}</span></td>`;
+            }
+            return `<td>${value || '-'}</td>`;
+          }).join('')}
+          <td>
+            <button class="admin-btn admin-btn-sm" onclick="editItem('${item._id}')">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="admin-btn admin-btn-sm" onclick="deleteItem('${item._id}')" style="color: #f44336;">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    
+    function renderPagination(total, page, limit) {
+      const totalPages = Math.ceil(total / limit);
+      const pagination = document.getElementById('pagination');
+      
+      let html = '';
+      
+      if (page > 1) {
+        html += `<button onclick="goToPage(${page - 1})"><i class="fas fa-chevron-left"></i></button>`;
+      }
+      
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="${i === page ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+      }
+      
+      if (page < totalPages) {
+        html += `<button onclick="goToPage(${page + 1})"><i class="fas fa-chevron-right"></i></button>`;
+      }
+      
+      pagination.innerHTML = html;
+    }
+    
+    function goToPage(page) {
+      currentPage = page;
+      loadData();
+    }
+    
+    function setupEventListeners() {
+      document.getElementById('searchInput').addEventListener('input', debounce(() => {
+        currentPage = 1;
+        loadData();
+      }, 500));
+      
+      document.getElementById('statusFilter').addEventListener('change', () => {
+        currentPage = 1;
+        loadData();
+      });
+      
+      document.getElementById('modalForm').addEventListener('submit', handleFormSubmit);
+    }
+    
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+    
+    function openModal(item = null) {
+      const modal = document.getElementById('modal');
+      const form = document.getElementById('modalForm');
+      const title = document.getElementById('modalTitle');
+      
+      if (item) {
+        title.textContent = 'Edit Item';
+        Object.keys(item).forEach(key => {
+          const field = form.querySelector(`[name="${key}"]`);
+          if (field) field.value = item[key];
+        });
+      } else {
+        title.textContent = 'Add New';
+        form.reset();
+      }
+      
+      modal.classList.add('active');
+    }
+    
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+    
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      try {
+        loading.show('Saving...');
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+        
+        const config = sectionConfig[currentSection];
+        const response = await fetch(config.apiEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (!response.ok) throw new Error('Failed to save');
+        
+        toast.success('Item saved successfully');
+        closeModal();
+        loadData();
+      } catch (error) {
+        console.error('Save error:', error);
+        toast.error('Failed to save item');
+      } finally {
+        loading.hide();
+      }
+    }
+    
+    async function editItem(id) {
+      try {
+        loading.show('Loading item...');
+        const config = sectionConfig[currentSection];
+        const response = await fetch(`${config.apiEndpoint}/${id}`);
+        if (!response.ok) throw new Error('Failed to load item');
+        
+        const item = await response.json();
+        openModal(item);
+      } catch (error) {
+        console.error('Load error:', error);
+        toast.error('Failed to load item');
+      } finally {
+        loading.hide();
+      }
+    }
+    
+    async function deleteItem(id) {
+      if (!confirm('Are you sure you want to delete this item?')) return;
+      
+      try {
+        loading.show('Deleting...');
+        const config = sectionConfig[currentSection];
+        const response = await fetch(`${config.apiEndpoint}/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (!response.ok) throw new Error('Failed to delete');
+        
+        toast.success('Item deleted successfully');
+        loadData();
+      } catch (error) {
+        console.error('Delete error:', error);
+        toast.error('Failed to delete item');
+      } finally {
+        loading.hide();
+      }
+    }
+    
+    function exportData() {
+      toast.info('Export functionality - CSV/PDF export coming soon');
+    }
+    
+    function toggleSidebar() {
+      const sidebar = document.getElementById('adminSidebar');
+      sidebar.classList.toggle('open');
+    }
+    
+    async function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        try {
+          await fetch('/api/logout', { method: 'POST' });
+          window.location.href = 'adminLogin.html';
+        } catch (error) {
+          console.error('Logout error:', error);
+          window.location.href = 'adminLogin.html';
+        }
+      }
+    }
+  </script>
+</body>
+</html>

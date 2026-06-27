@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Hydrogem Capitals</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/theme-tokens.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="auth-page">
+  <div class="auth-brand">
+    <a href="index.html">Hydrogem <span>Capitals</span></a>
+    <p>Sign in to your investment account</p>
+  </div>
+
+  <div class="auth-container">
+    <h2>Login</h2>
+    <form id="loginForm" class="auth-form">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required />
+      </div>
+      <p id="errorMessage" class="auth-error">Invalid credentials</p>
+      <button type="submit" class="auth-btn">Login</button>
+    </form>
+    <div class="auth-footer">
+      Don't have an account? <a href="register.html">Sign up</a>
+    </div>
+  </div>
+
+  <div class="auth-back">
+    <a href="index.html"><i class="fa fa-arrow-left"></i> Back to Home</a>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const errorMessage = document.getElementById("errorMessage");
+      errorMessage.style.display = "none";
+
+      try {
+        const response = await fetch('/api/users/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+          credentials: 'include'
+        });
+        const data = await response.json();
+        if (response.ok) {
+          window.location.href = "deshboard.html";
+        } else {
+          errorMessage.textContent = data.error || 'Invalid credentials';
+          errorMessage.style.display = "block";
+        }
+      } catch (err) {
+        errorMessage.textContent = 'Server error. Please try again.';
+        errorMessage.style.display = "block";
+      }
+    });
+  </script>
+  <script src="js/app-common.js"></script>
+</body>
+</html>

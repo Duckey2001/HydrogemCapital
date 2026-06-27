@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Hydrogem Capitals</title>
+  
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Admin Theme CSS -->
+  <link rel="stylesheet" href="css/admin-theme.css">
+  
+  <style>
+    /* Additional custom styles */
+    .admin-chart-container {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+    
+    .todo-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .todo-list li {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--admin-border);
+      gap: 10px;
+    }
+    
+    .todo-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .todo-list .handle {
+      color: var(--admin-text-muted);
+      cursor: move;
+    }
+    
+    .todo-list input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    
+    .todo-list .text {
+      flex: 1;
+      color: var(--admin-text-primary);
+    }
+    
+    .todo-list .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+    
+    #calendar {
+      min-height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-wrapper">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <i class="fas fa-chart-line" style="color: var(--admin-gold); font-size: 24px;"></i>
+        <h2>Hydrogem Admin</h2>
+      </div>
+      
+      <div class="admin-user-panel">
+        <div class="admin-user-panel-info">
+          <div class="admin-user-panel-avatar">HA</div>
+          <div class="admin-user-panel-details">
+            <h4>Hydrogem Admin</h4>
+            <p>(admin)</p>
+          </div>
+        </div>
+        <div class="admin-user-panel-actions">
+          <a href="#">Profile</a>
+          <button onclick="logout()">Log Out</button>
+        </div>
+      </div>
+      
+      <nav class="admin-sidebar-nav">
+        <ul>
+          <li>
+            <a href="adminDashboard.html" class="active">
+              <i class="fas fa-tachometer-alt"></i>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=clients">
+              <i class="fas fa-users"></i>
+              Clients
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=cases">
+              <i class="fas fa-folder-open"></i>
+              Client Cases
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=documents">
+              <i class="fas fa-file-alt"></i>
+              Documents
+            </a>
+          </li>
+          <li>
+            <a href="adminDashboard-sections.html?section=licenses">
+              <i class="fas fa-id-card"></i>
+              Licenses
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showSection('applications')">
+              <i class="fas fa-file-signature"></i>
+              License Applications
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showSection('tax')">
+              <i class="fas fa-receipt"></i>
+              Tax Filing
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showSection('calendar')">
+              <i class="fas fa-calendar"></i>
+              Tax Filing Calendar
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showSection('tasks')">
+              <i class="fas fa-tasks"></i>
+              Tasks
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showSection('invoices')">
+              <i class="fas fa-file-invoice-dollar"></i>
+              Invoices
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showSection('payments')">
+              <i class="fas fa-credit-card"></i>
+              Payments
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="admin-sidebar-footer">
+        <p style="font-size: 12px; color: var(--admin-text-muted);">Version 1.0</p>
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-header-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="admin-header-title">
+            <h1>Dashboard Overview</h1>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <div class="admin-header-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+          <div class="admin-header-actions">
+            <button title="Fullscreen">
+              <i class="fas fa-expand-arrows-alt"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Content Area -->
+      <div class="admin-content">
+        <div class="admin-content-header">
+          <h2>Dashboard Overview</h2>
+          <div class="admin-breadcrumb">
+            <a href="#">Home</a>
+            <span>/</span>
+            <span>Dashboard</span>
+          </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <h3 id="totalClients">-</h3>
+              <p>Total Clients</p>
+              <a href="#" onclick="showSection('clients')">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+            <div class="admin-stat-icon info">
+              <i class="fas fa-users"></i>
+            </div>
+          </div>
+          
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <h3 id="activeCases">-</h3>
+              <p>Active Cases</p>
+              <a href="#" onclick="showSection('cases')">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+            <div class="admin-stat-icon success">
+              <i class="fas fa-file-alt"></i>
+            </div>
+          </div>
+          
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <h3 id="pendingApplications">-</h3>
+              <p>Pending Applications</p>
+              <a href="#" onclick="showSection('applications')">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+            <div class="admin-stat-icon warning">
+              <i class="fas fa-file-signature"></i>
+            </div>
+          </div>
+          
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <h3 id="upcomingDeadlines">-</h3>
+              <p>Upcoming Deadlines</p>
+              <a href="#" onclick="showSection('calendar')">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+            <div class="admin-stat-icon danger">
+              <i class="fas fa-calendar"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Main Row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <!-- Left Column -->
+          <div>
+            <!-- Chart Card -->
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3>
+                  <i class="fas fa-chart-line"></i>
+                  Monthly Activity
+                </h3>
+                <div class="admin-card-tools">
+                  <div style="display: flex; gap: 10px;">
+                    <button class="admin-btn admin-btn-sm admin-btn-primary">Clients</button>
+                    <button class="admin-btn admin-btn-sm admin-btn-secondary">Cases</button>
+                  </div>
+                </div>
+              </div>
+              <div class="admin-card-body">
+                <div class="admin-chart-container">
+                  <canvas id="activityChart"></canvas>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Recent Activities -->
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3>Recent Activities</h3>
+                <div class="admin-card-tools">
+                  <button><i class="fas fa-minus"></i></button>
+                  <button><i class="fas fa-times"></i></button>
+                </div>
+              </div>
+              <div class="admin-card-body" style="padding: 0;">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Action</th>
+                      <th>User</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><a href="#">CLI-9842</a></td>
+                      <td>New client added</td>
+                      <td>John Doe</td>
+                      <td><span class="admin-badge success">10 mins ago</span></td>
+                    </tr>
+                    <tr>
+                      <td><a href="#">APP-4319</a></td>
+                      <td>License application submitted</td>
+                      <td>Jane Smith</td>
+                      <td><span class="admin-badge info">1 hour ago</span></td>
+                    </tr>
+                    <tr>
+                      <td><a href="#">TAX-3217</a></td>
+                      <td>Tax filing completed</td>
+                      <td>Admin</td>
+                      <td><span class="admin-badge warning">3 hours ago</span></td>
+                    </tr>
+                    <tr>
+                      <td><a href="#">PAY-7654</a></td>
+                      <td>Payment received</td>
+                      <td>System</td>
+                      <td><span class="admin-badge danger">Yesterday</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="admin-card-footer">
+                <a href="#" class="admin-btn admin-btn-sm admin-btn-primary">View All Activities</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Column -->
+          <div>
+            <!-- Task List -->
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3>
+                  <i class="fas fa-clipboard"></i>
+                  Upcoming Tasks
+                </h3>
+                <div class="admin-card-tools">
+                  <button><i class="fas fa-minus"></i></button>
+                </div>
+              </div>
+              <div class="admin-card-body">
+                <ul class="todo-list">
+                  <li>
+                    <span class="handle">
+                      <i class="fas fa-ellipsis-v"></i>
+                      <i class="fas fa-ellipsis-v"></i>
+                    </span>
+                    <input type="checkbox" id="todo1">
+                    <label for="todo1" class="text">Prepare client report for meeting</label>
+                    <span class="admin-badge danger"><i class="far fa-clock"></i> 2 days</span>
+                  </li>
+                  <li>
+                    <span class="handle">
+                      <i class="fas fa-ellipsis-v"></i>
+                      <i class="fas fa-ellipsis-v"></i>
+                    </span>
+                    <input type="checkbox" id="todo2">
+                    <label for="todo2" class="text">Review license applications</label>
+                    <span class="admin-badge info"><i class="far fa-clock"></i> 4 days</span>
+                  </li>
+                  <li>
+                    <span class="handle">
+                      <i class="fas fa-ellipsis-v"></i>
+                      <i class="fas fa-ellipsis-v"></i>
+                    </span>
+                    <input type="checkbox" id="todo3">
+                    <label for="todo3" class="text">Submit quarterly tax filings</label>
+                    <span class="admin-badge warning"><i class="far fa-clock"></i> 1 week</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="admin-card-footer">
+                <button class="admin-btn admin-btn-primary">
+                  <i class="fas fa-plus"></i> Add Task
+                </button>
+              </div>
+            </div>
+            
+            <!-- Calendar -->
+            <div class="admin-card" style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(76, 175, 80, 0.05));">
+              <div class="admin-card-header" style="border-bottom-color: rgba(76, 175, 80, 0.3);">
+                <h3>
+                  <i class="far fa-calendar-alt"></i>
+                  Calendar
+                </h3>
+                <div class="admin-card-tools">
+                  <button><i class="fas fa-minus"></i></button>
+                </div>
+              </div>
+              <div class="admin-card-body">
+                <div id="calendar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer -->
+      <footer class="admin-footer">
+        <div>
+          <strong>Copyright © <script>document.write(new Date().getFullYear());</script></strong>
+          <a href="#">Hydrogem Capitals</a>. All rights reserved.
+        </div>
+        <div>
+          <b>Version 1.0</b>
+        </div>
+      </footer>
+    </main>
+  </div>
+  
+  <!-- Preloader -->
+  <div class="admin-preloader" id="adminPreloader">
+    <img src="images/logo.png" alt="Hydrogem Capitals">
+  </div>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  
+  <!-- Utility Scripts -->
+  <script src="js/toast-notifications.js"></script>
+  <script src="js/loading-spinner.js"></script>
+  <script src="js/form-validation.js"></script>
+  
+  <script>
+    // Remove preloader
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.getElementById('adminPreloader').style.display = 'none';
+      }, 500);
+      loadDashboardStats();
+    });
+    
+    // Toggle sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('adminSidebar');
+      sidebar.classList.toggle('open');
+    }
+    
+    // Logout function
+    async function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        try {
+          await fetch('/api/logout', { method: 'POST' });
+          window.location.href = 'adminLogin.html';
+        } catch (error) {
+          console.error('Logout error:', error);
+          window.location.href = 'adminLogin.html';
+        }
+      }
+    }
+    
+    // Load dashboard stats from API
+    async function loadDashboardStats() {
+      try {
+        const response = await fetch('/api/admin/stats');
+        if (!response.ok) throw new Error('Failed to load stats');
+        
+        const stats = await response.json();
+        
+        document.getElementById('totalClients').textContent = stats.totalClients;
+        document.getElementById('activeCases').textContent = stats.activeCases;
+        document.getElementById('pendingApplications').textContent = stats.pendingApplications;
+        document.getElementById('upcomingDeadlines').textContent = stats.upcomingDeadlines;
+        
+        toast.success('Dashboard stats loaded successfully');
+      } catch (error) {
+        console.error('Stats loading error:', error);
+        toast.error('Failed to load dashboard stats');
+        // Set default values on error
+        document.getElementById('totalClients').textContent = '0';
+        document.getElementById('activeCases').textContent = '0';
+        document.getElementById('pendingApplications').textContent = '0';
+        document.getElementById('upcomingDeadlines').textContent = '0';
+      }
+    }
+    
+    // Show section function for navigation
+    function showSection(section) {
+      // Update active state in sidebar
+      const navLinks = document.querySelectorAll('.admin-sidebar-nav a');
+      navLinks.forEach(link => link.classList.remove('active'));
+      event.target.closest('a').classList.add('active');
+      
+      // Show loading state
+      loading.show(`Loading ${section}...`);
+      
+      // Simulate loading and show toast
+      setTimeout(() => {
+        loading.hide();
+        toast.info(`${section.charAt(0).toUpperCase() + section.slice(1)} section - Full implementation coming soon`);
+      }, 500);
+    }
+    
+    // Initialize Chart
+    const ctx = document.getElementById('activityChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Clients',
+          data: [12, 19, 3, 5, 2, 3],
+          borderColor: '#face34',
+          backgroundColor: 'rgba(250, 206, 52, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: {
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            ticks: {
+              color: '#a4a7ae'
+            }
+          },
+          x: {
+            grid: {
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            ticks: {
+              color: '#a4a7ae'
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

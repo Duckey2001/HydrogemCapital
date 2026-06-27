@@ -1,0 +1,22 @@
+/* Hydrogem Capitals — design tokens from landing page (style.css) */
+:root {
+  --hc-bg-dark: #0f132d;
+  --hc-bg-darker: #0a0e1f;
+  --hc-accent-gold: #face34;
+  --hc-accent-gold-dark: #d4a820;
+  --hc-accent-cyan: #6dcff6;
+  --hc-accent-blue: #0d90ed;
+  --hc-text-primary: #ffffff;
+  --hc-text-muted: #a4a7ae;
+  --hc-text-body: #666666;
+  --hc-border: #404b65;
+  --hc-border-light: #989eae;
+  --hc-card-bg: #1a1f3a;
+  --hc-sidebar-bg: #0f132d;
+  --hc-header-bg: #0f132d;
+  --hc-positive: #4caf50;
+  --hc-negative: #f44336;
+  --hc-font: 'Poppins', sans-serif;
+  --hc-transition: all 0.3s ease;
+  --hc-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}

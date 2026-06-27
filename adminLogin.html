@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Hydrogem Capitals</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/theme-tokens.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-brand">
+        <a href="index.html">Hydrogem <span>Capitals</span></a>
+        <p>Admin Portal — secure access only</p>
+    </div>
+
+    <div class="auth-container">
+        <h2>Admin Login</h2>
+        <form class="auth-form" id="adminLoginForm">
+            <input type="hidden" id="csrfToken" name="_csrf">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-with-icon">
+                    <i class="fa fa-user"></i>
+                    <input type="text" id="username" name="username" placeholder="Enter admin username" required autocomplete="username">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-icon">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+            </div>
+
+            <div class="auth-error" id="errorMessage">
+                Invalid username or password. Please try again.
+            </div>
+
+            <button type="submit" class="auth-btn" id="loginButton">
+                <span id="buttonText">Login</span>
+            </button>
+        </form>
+    </div>
+
+    <div class="auth-back">
+        <a href="index.html"><i class="fa fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/login');
+                if (!response.ok) throw new Error('Failed to get CSRF token');
+                const data = await response.json();
+                document.getElementById('csrfToken').value = data.csrfToken;
+            } catch (error) {
+                console.error('Error:', error);
+                const errEl = document.getElementById('errorMessage');
+                errEl.textContent = 'Failed to initialize login form. Please refresh.';
+                errEl.style.display = 'block';
+            }
+        });
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const loginButton = document.getElementById('loginButton');
+            const buttonText = document.getElementById('buttonText');
+            const csrfToken = document.getElementById('csrfToken').value;
+
+            loginButton.disabled = true;
+            buttonText.innerHTML = '<span class="auth-loading"></span> Authenticating...';
+            errorMessage.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify({ username, password, _csrf: csrfToken }),
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Login failed');
+
+                window.location.href = 'adminDashboard.html';
+
+            } catch (error) {
+                errorMessage.textContent = error.message || 'Login failed. Please try again.';
+                errorMessage.style.display = 'block';
+                loginButton.disabled = false;
+                buttonText.textContent = 'Login';
+                document.getElementById('password').value = '';
+
+                try {
+                    const csrfResponse = await fetch('/login');
+                    if (csrfResponse.ok) {
+                        const csrfData = await csrfResponse.json();
+                        document.getElementById('csrfToken').value = csrfData.csrfToken;
+                    }
+                } catch (csrfError) {
+                    console.error('CSRF token refresh error:', csrfError);
+                }
+            }
+        });
+    </script>
+    <script src="js/app-common.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Hydrogem Capitals</title>
+    <link rel="stylesheet" href="css/theme-tokens.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--hc-bg-dark, #0a0e1f);
+            color: var(--hc-text-primary, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-container {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+        }
+
+        .error-code {
+            font-size: 120px;
+            font-weight: 700;
+            color: var(--hc-accent-gold, #face34);
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(250, 206, 52, 0.3);
+        }
+
+        .error-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--hc-text-primary, #ffffff);
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: var(--hc-text-muted, #a4a7ae);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--hc-accent-gold, #face34);
+            color: var(--hc-bg-dark, #0a0e1f);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--hc-accent-gold-dark, #d4a820);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(250, 206, 52, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--hc-accent-gold, #face34);
+            border: 2px solid var(--hc-accent-gold, #face34);
+        }
+
+        .btn-secondary:hover {
+            background: var(--hc-accent-gold, #face34);
+            color: var(--hc-bg-dark, #0a0e1f);
+        }
+
+        .error-icon {
+            font-size: 80px;
+            color: var(--hc-accent-cyan, #6dcff6);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .helpful-links {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--hc-border, #404b65);
+        }
+
+        .helpful-links h4 {
+            font-size: 14px;
+            color: var(--hc-text-muted, #a4a7ae);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .helpful-links ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .helpful-links a {
+            color: var(--hc-accent-cyan, #6dcff6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .helpful-links a:hover {
+            color: var(--hc-accent-gold, #face34);
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 80px;
+            }
+
+            .error-title {
+                font-size: 24px;
+            }
+
+            .error-actions {
+                flex-direction: column;
+            }
+
+            .helpful-links ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="error-code">404</div>
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-message">
+            The page you're looking for doesn't exist or has been moved. 
+            Please check the URL or navigate to a different section.
+        </p>
+        <div class="error-actions">
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-home"></i>
+                Go to Homepage
+            </a>
+            <a href="javascript:history.back()" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i>
+                Go Back
+            </a>
+        </div>
+        <div class="helpful-links">
+            <h4>Helpful Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

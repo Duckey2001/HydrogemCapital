@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700');
+
+/* Override dashboard inline theme vars to match landing page */
+:root {
+  --primary-color: #face34 !important;
+  --primary-dark: #d4a820 !important;
+  --secondary-color: #0f132d !important;
+  --secondary-light: #1a1f3a !important;
+  --background-dark: #0a0e1f !important;
+  --accent-color: #6dcff6 !important;
+  --border-color: #404b65 !important;
+}
+
+[data-theme="light"] {
+  --primary-color: #face34 !important;
+  --primary-dark: #d4a820 !important;
+  --secondary-color: #f5f7fa !important;
+  --secondary-light: #e8ecf2 !important;
+  --background-dark: #ffffff !important;
+  --accent-color: #0d90ed !important;
+}
+
+body.dark-theme,
+body[data-theme="dark"],
+.dashboard-body {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.sidebar {
+  background-color: var(--hc-sidebar-bg, #0f132d) !important;
+  border-right: 1px solid var(--hc-border, #404b65) !important;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+  background-color: rgba(250, 206, 52, 0.15) !important;
+  border-left-color: var(--hc-accent-gold, #face34) !important;
+  color: var(--hc-accent-gold, #face34) !important;
+}
+
+.sidebar-menu li a i {
+  color: var(--hc-accent-gold, #face34) !important;
+}
+
+.sidebar-header h3 i {
+  color: var(--hc-accent-gold, #face34) !important;
+}
+
+.top-nav {
+  background-color: var(--hc-header-bg, #0f132d) !important;
+}
+
+.dashboard-header {
+  background-image: linear-gradient(135deg, rgba(15, 19, 45, 0.92), rgba(250, 206, 52, 0.25)),
+    url('https://images.unsplash.com/photo-1625225233840-695456021cde?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') !important;
+}
+
+.btn-primary,
+.btn.btn-primary {
+  background-color: var(--hc-accent-gold, #face34) !important;
+  color: #0f132d !important;
+  border: none !important;
+}
+
+.btn-primary:hover,
+.btn.btn-primary:hover {
+  background-color: var(--hc-accent-gold-dark, #d4a820) !important;
+}
+
+.btn-secondary {
+  border: 2px solid var(--hc-accent-gold, #face34) !important;
+  color: var(--hc-accent-gold, #face34) !important;
+  background: transparent !important;
+}
+
+.btn-secondary:hover {
+  background-color: var(--hc-accent-gold, #face34) !important;
+  color: #0f132d !important;
+}
+
+.tier-badge {
+  background-color: var(--hc-accent-gold, #face34) !important;
+  color: #0f132d !important;
+}
+
+.stat-card::before,
+.transactions-section::before {
+  background-image: linear-gradient(to bottom, var(--hc-accent-gold, #face34), var(--hc-accent-cyan, #6dcff6)) !important;
+}
+
+.wallet-header {
+  background: linear-gradient(135deg, rgba(15, 19, 45, 0.9), rgba(250, 206, 52, 0.3)) !important;
+}

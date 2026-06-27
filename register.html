@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Hydrogem Capitals</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/theme-tokens.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-brand">
+        <a href="index.html">Hydrogem <span>Capitals</span></a>
+        <p>Create your investment account</p>
+    </div>
+
+    <div class="auth-container">
+        <h2>Create an Account</h2>
+        <form id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a password (min 8 chars)" required minlength="8">
+            </div>
+            <div id="error" class="auth-error"></div>
+            <button type="submit" class="auth-btn">Register</button>
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="auth-back">
+        <a href="index.html"><i class="fa fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <script>
+    document.getElementById("registerForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const errorEl = document.getElementById("error");
+      errorEl.textContent = "";
+      errorEl.style.display = "none";
+
+      try {
+        const response = await fetch('/api/users/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          alert('Registration successful! You can now log in.');
+          window.location.href = "login.html";
+        } else {
+          errorEl.textContent = data.error || 'Registration failed';
+          errorEl.style.display = "block";
+        }
+      } catch (err) {
+        errorEl.textContent = 'Server error. Please try again.';
+        errorEl.style.display = "block";
+      }
+    });
+    </script>
+    <script src="js/app-common.js"></script>
+</body>
+</html>

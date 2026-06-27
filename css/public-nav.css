@@ -1,0 +1,86 @@
+/* Public navigation — matches landing page sidepanel & header */
+.sidepanel {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidepanel a {
+  padding: 12px 20px;
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sidepanel a:hover,
+.sidepanel a.active {
+  background-color: rgba(250, 206, 52, 0.15);
+  color: #face34;
+}
+
+.sidepanel .admin-login {
+  background-color: rgba(250, 206, 52, 0.12);
+  font-weight: bold;
+}
+
+.sidepanel .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+}
+
+.menu-btn,
+.openbtn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.menu-btn img {
+  height: 24px;
+}
+
+.logo-text {
+  font-weight: bold;
+  font-size: 24px;
+  margin-left: 10px;
+  color: #fff;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.loader_bg {
+  position: fixed;
+  z-index: 999999;
+  background: #0f132d;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(250, 206, 52, 0.2);
+  border-top-color: #face34;
+  border-radius: 50%;
+  animation: hcSpin 0.8s linear infinite;
+}
+
+@keyframes hcSpin {
+  to { transform: rotate(360deg); }
+}

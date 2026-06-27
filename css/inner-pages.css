@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700');
+
+/* Universal inner-page overrides — landing page theme (#0f132d / #face34) */
+:root {
+  --primary: #0f132d !important;
+  --secondary: #face34 !important;
+  --accent: #face34 !important;
+  --primary-color: #face34 !important;
+  --primary-dark: #d4a820 !important;
+  --secondary-color: #0f132d !important;
+  --background-dark: #0a0e1f !important;
+  --accent-color: #6dcff6 !important;
+}
+
+body,
+body.dark-theme {
+  font-family: 'Poppins', sans-serif !important;
+  background-color: #0a0e1f !important;
+  color: #ffffff !important;
+}
+
+.sidebar,
+.side-nav,
+.panel-header {
+  background-color: #0f132d !important;
+  border-color: #404b65 !important;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active,
+.side-nav-item a:hover,
+.side-nav-item a.active {
+  background-color: rgba(250, 206, 52, 0.15) !important;
+  color: #face34 !important;
+}
+
+.sidebar-menu i,
+.side-nav-item i {
+  color: #face34 !important;
+}
+
+.main-content,
+.page-container,
+.content-area {
+  background-color: #0a0e1f !important;
+}
+
+.card,
+.site-card,
+.deposit-card,
+.withdraw-card,
+.referral-box,
+.stat-card,
+.form-container {
+  background-color: #1a1f3a !important;
+  border: 1px solid #404b65 !important;
+  color: #fff !important;
+}
+
+.btn-primary,
+.btn-deposit,
+.btn-submit,
+button[type="submit"]:not(.auth-btn) {
+  background-color: #face34 !important;
+  color: #0f132d !important;
+  border: none !important;
+}
+
+.btn-primary:hover,
+.btn-deposit:hover,
+.btn-submit:hover {
+  background-color: #d4a820 !important;
+}
+
+input,
+select,
+textarea {
+  background-color: #0a0e1f !important;
+  border: 1px solid #404b65 !important;
+  color: #fff !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #face34 !important;
+  outline: none !important;
+}
+
+.referral-link button {
+  background-color: #face34 !important;
+  color: #0f132d !important;
+}
+
+.referral-box {
+  box-shadow: 0 0 20px rgba(250, 206, 52, 0.15) !important;
+}
+
+.top-bar,
+.navbar,
+header.panel-header {
+  background-color: #0f132d !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, label, span, td, th {
+  color: inherit;
+}
+
+a {
+  color: #face34;
+}
+
+a:hover {
+  color: #6dcff6;
+}
